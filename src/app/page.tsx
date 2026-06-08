@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Sparkles, Globe, MessageSquareHeart } from 'lucide-react'
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-black text-white flex flex-col relative overflow-hidden">
+      {/* Background gradients */}
+      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-purple-600/30 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-pink-600/30 blur-[120px] rounded-full pointer-events-none" />
+
+      <header className="px-6 py-6 flex items-center justify-between z-10">
+        <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+          ConnectSphere
+        </h1>
+        <div className="space-x-4">
+          <Link href="/login">
+            <Button variant="ghost" className="text-white hover:text-white/80">Log In</Button>
+          </Link>
+          <Link href="/signup">
+            <Button className="bg-white text-black hover:bg-white/90 rounded-full px-6">Sign Up</Button>
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main className="flex-1 flex flex-col items-center justify-center text-center px-4 z-10">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-purple-300 mb-8 backdrop-blur-md">
+          <Sparkles className="w-4 h-4" />
+          <span>The next generation of social discovery</span>
+        </div>
+        
+        <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 max-w-4xl leading-tight">
+          Have meaningful <br className="hidden md:block" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
+            conversations
+          </span>
+        </h2>
+        
+        <p className="text-lg md:text-xl text-white/60 mb-10 max-w-2xl">
+          Match with real humans around the world based on your current mood, interests, and languages. Say goodbye to superficial swiping.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 w-full justify-center max-w-md">
+          <Link href="/signup" className="w-full">
+            <Button size="lg" className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white rounded-full text-lg h-14 shadow-xl shadow-purple-500/20 border-0">
+              Get Started
+            </Button>
+          </Link>
+        </div>
+
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full text-left">
+          <div className="bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-sm">
+            <div className="bg-purple-500/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+              <Globe className="text-purple-400 w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Global Matchmaking</h3>
+            <p className="text-white/60">Connect with native speakers and learn new languages through real-time text chat.</p>
+          </div>
+          <div className="bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-sm">
+            <div className="bg-pink-500/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+              <MessageSquareHeart className="text-pink-400 w-6 h-6" />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Mood-based Discovery</h3>
+            <p className="text-white/60">Feeling adventurous or want a chill chat? We match you with people on the same wavelength.</p>
+          </div>
         </div>
       </main>
+
+      <footer className="py-8 text-center text-white/40 text-sm z-10">
+        © {new Date().getFullYear()} ConnectSphere. All rights reserved.
+      </footer>
     </div>
-  );
+  )
 }
